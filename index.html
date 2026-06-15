@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Teleprompter Video Recorder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="controls">
+      <h1>Teleprompter Video Recorder</h1>
+
+      <label for="scriptInput">Paste your script</label>
+      <textarea id="scriptInput" placeholder="Paste your script here...">Hey everyone, this is my sample script. I can read these words while recording a front-facing video.</textarea>
+
+      <div class="row">
+        <label>
+          Speed
+          <input id="speed" type="range" min="10" max="180" value="45">
+        </label>
+
+        <label>
+          Text Size
+          <input id="fontSize" type="range" min="24" max="72" value="42">
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button id="loadScript">Load Script</button>
+        <button id="startPrompt">Start Scroll</button>
+        <button id="pausePrompt">Pause</button>
+        <button id="resetPrompt">Reset</button>
+      </div>
+
+      <div class="button-row">
+        <button id="startRecording" class="record">Start Recording</button>
+        <button id="stopRecording" class="stop" disabled>Stop Recording</button>
+      </div>
+
+      <p class="hint">Works best as an HTTPS website on iPhone. Camera/microphone permission is required.</p>
+    </section>
+
+    <section class="stage">
+      <video id="preview" autoplay muted playsinline></video>
+      <div class="prompter">
+        <div id="promptText"></div>
+      </div>
+    </section>
+
+    <section id="downloadArea" class="download-area hidden">
+      <h2>Recording ready</h2>
+      <video id="playback" controls></video>
+      <a id="downloadLink" download="teleprompter-recording.webm">Download Video</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
